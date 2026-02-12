@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="css/jquery.mobile-1.4.5.min.css">
+<style>
+.cont {
+  width: 93%;
+  max-width: 350px;
+  text-align: center;
+  margin: 4% auto;
+  padding: 30px 0;
+  color: #EEE;
+  overflow: hidden;
+}
+input.star { display: none; }
+
+label.star {
+  float: right;
+  padding: 10px;
+  font-size: 36px;
+  color: #444;
+  transition: all .2s;
+}
+
+input.star:checked ~ label.star:before {
+  content: '\f005';
+  color: #FD4;
+  transition: all .25s;
+}
+
+input.star-5:checked ~ label.star:before {
+  color: #FE7;
+  text-shadow: 0 0 20px #952;
+}
+
+input.star-1:checked ~ label.star:before { color: #F62; }
+
+label.star:hover { transform: rotate(-15deg) scale(1.3); }
+
+label.star:before {
+  content: '\f006';
+  font-family: FontAwesome;
+}
+.text-mag {
+	display: none;
+}
+.text-mag2 {
+	display: none;
+}
+.text-mag3 {
+	display: none;
+}
+.text-mag4 {
+	display: none;
+}
+</style>
+<link rel="stylesheet" href="https://netdna.bootstrapcdn.com/font-awesome/4.2.0/css/font-awesome.min.css">
+<link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap.min.css">
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.1.1/jquery.min.js"></script>
+<script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/js/bootstrap.min.js"></script>
+<script type="text/javascript" src="https://code.jquery.com/jquery.min.js"></script>
+
+<link rel="stylesheet" type="text/css" href="css/pra.min.css">
+<script type="text/javascript" src="js/jquery-1.11.2.min.js"></script>
+<script type="text/javascript" src="js/jquery.mobile-1.4.5.min.js"></script>
+<link href="css/jquery-ui-google.css" rel="stylesheet" type="text/css"/>
+<script src='js/jquery-ui.min-google.js' type='text/javascript'></script>
+<script type="text/javascript" src="js/jquery-ui.js"></script>
+<script type="text/javascript" src="js/modernizr-custom.js"></script>
+<script type="text/javascript" src="js/polyfiller.js"></script>
+
+
+<script>
+function checkConnection() {
+    var networkState = navigator.connection.type;
+    var states = {};
+    states[Connection.UNKNOWN]  = 'Unknown connection';
+    states[Connection.ETHERNET] = 'Ethernet connection';
+    states[Connection.WIFI]     = 'WiFi connection';
+    states[Connection.CELL_2G]  = 'Cell 2G connection';
+    states[Connection.CELL_3G]  = 'Cell 3G connection';
+    states[Connection.CELL_4G]  = 'Cell 4G connection';
+    states[Connection.CELL]     = 'Cell generic connection';
+    states[Connection.NONE]     = 'No network connection';
+ 
+    alert('Connection type: ' + states[networkState]);
+}
+ 
+checkConnection();
+
+//Done by Govardhanan 15-05-2017
+ $(document).ready(function(){
+				$('.text-mag2').hide();
+				$('.text-mag4').hide();
+				$('.text-mag3').hide();
+				$('.text-mag').hide();
+        $("input[type='radio']").click(function(){
+        	var radioValue = $("input[name='feedback']:checked").val();
+            //alert(radioValue);
+			if(radioValue=='P'){
+				$('.text-mag').show();
+				$('.text-mag2').hide();
+				$('.text-mag4').hide();
+				$('.text-mag3').hide();
+				 $("#p1").css("color", "red");
+			}else if(radioValue=='S'){
+				$('.text-mag').hide();
+				$('.text-mag2').show();
+				$('.text-mag4').hide();
+				$('.text-mag3').hide();
+				 $("#p2").css("color", "red");
+			}else if(radioValue=='G'){
+				$('.text-mag').hide();
+				$('.text-mag2').hide();
+				$('.text-mag3').show();
+				$('.text-mag4').hide();
+				 $("#p3").css("color", "red");
+			}else if(radioValue=='E'){
+				$('.text-mag').hide();
+				$('.text-mag2').hide();
+				$('.text-mag3').hide();
+				$('.text-mag4').show();
+				$("#p4").css("color", "red");
+			}
+        });
+    });
+</script>
+
+<script>
+  webshims.setOptions('waitReady', false);
+  webshims.setOptions('forms-ext', {types: 'date'});
+  webshims.polyfill('forms forms-ext');
+</script>
+
+<script type="text/javascript" charset="utf-8" src="cordova.js"></script>
+<script>
+document.addEventListener("deviceready", onDeviceReady, false);
+
+function onDeviceReady(){
+document.addEventListener("backbutton", function(e){		
+var r = confirm("Are you sure you want to logout?");
+if (r == true) {
+window.localStorage.clear();
+var url="index.html";
+$(location).attr('href',url);
+}
+
+}, false);
+}
+if(!localStorage.getItem('userId')){
+var url="index.html";
+$(location).attr('href',url);
+}
+</script>
+
+<script type="text/javascript" charset="utf-8" src="cordova.js"></script>
+<script>
+document.addEventListener("deviceready", onDeviceReady, false);
+
+function onDeviceReady(){
+document.addEventListener("backbutton", function(e){		
+var r = confirm("Are you sure you want to logout?");
+if (r == true) {
+window.localStorage.clear();
+var url="index.html";
+$(location).attr('href',url);
+}
+
+}, false);
+}
+if(!localStorage.getItem('userId')){
+var url="index.html";
+$(location).attr('href',url);
+}
+</script>
+
+<script type="text/javascript" charset="utf-8">
+
+    // Wait for device API libraries to load
+    //
+    document.addEventListener("deviceready", onDeviceReady, false);
+
+    // device APIs are available
+    //
+  
+	
+    //for internet checking from jquery
+ 	 function checkConnectionjq() {
+ 	 	
+      var xhr = new XMLHttpRequest();
+    var file = "https://customer-3ess.in";
+    var randomNum = Math.round(Math.random() * 10000);
+     
+    xhr.open('HEAD', file + "?rand=" + randomNum, false);
+     
+    try {
+        xhr.send();
+         
+        if (xhr.status >= 200 && xhr.status < 304) {
+        	
+            return true;
+        } else {
+        	
+            return false;
+        }
+    } catch (e) {
+    	
+        return false;
+    }
+      }
+
+        function checkConnection() {
+       var networkState = navigator.connection.type;
+
+            var states = {};
+      
+            states[Connection.NONE]     = 'No network connection';
+          if(networkState=='none')
+          {
+              document.getElementById('dash').innerHTML=' <p align="center"><font size="5" color="red">Can'+"'"+'t connect to the Internet</font></p><p align="center"><input type="button" name="redirect" id="redirect" value="Try Again" onclick="redirectpage();" size="2"></p>';
+          }
+       
+        }
+
+        function redirectpage()
+{
+  window.location.href='index.html';
+}
+
+    </script>
+
+<script>
+$(document).bind('keydown', function(event) {
+  if (event.keyCode == 27) {
+    event.preventDefault();
+	window.location.href='index.html';
+  }
+});
+
+  $(document).ready(function()
+  {
+  		$("#emsg").hide();
+		//$('#myComplaintsDetails').hide();
+		//$("#newfeedback").hide();
+		//$("#newcomplaint").hide();
+		//$("#dashboardComplaints").hide();
+		
+		
+		var vars = [], hash;
+		var hashes = window.location.href.slice(window.location.href.indexOf('?') + 1).split('&');
+
+
+		 for(var i = 0; i < hashes.length; i++)
+		{
+			hash = hashes[i].split('=');
+
+			vars.push(hash[0]);
+
+			vars[i] = hash[1];
+		}
+		
+		$('#userId').val(vars[0]);
+		window.localStorage.setItem("userId",vars[0]);
+		$('#substore').val(vars[1]);
+		window.localStorage.setItem("substore",vars[1]);
+
+				functionUrl="https://customer-3ess.in/orion/efacility/mappdemo/modules/functions.php";
+		$.ajax({
+			data: { 'action': 'getusername','userId': $("#userId").val()}, 
+			dataType: 'text',
+			url : functionUrl,
+			success:function(response)
+			{
+				$("#username").html(" <b>("+response+")</b>");
+				
+            },
+            error: function()
+            {
+                alert('in error')
+            }
+			});
+		
+		
+		$('#home-menu').click(function()
+		{
+		//window.localStorage.clear();
+		var url="dash.html?userId="+$('#userId').val()+"&substore="+$('#substore').val();
+		$(location).attr('href',url);
+		});
+
+
+		$('#logout').click(function()
+		{
+		//	window.localStorage.clear();
+//		var url="index.html";
+		var url="login.html";
+		$(location).attr('href',url);
+		}
+		);
+
+		$('#reload').click(function()
+		{
+		//window.localStorage.clear();
+		var url="assetchecklist.html?userId="+$('#userId').val()+"&substore="+$('#substore').val();
+		$(location).attr('href',url);
+		}
+		);
+
+functionUrl="https://customer-3ess.in/orion/efacility/mappdemo/modules/functions.php";
+		$.ajax({
+			data: { 'action': 'getauditnames','userId': $("#userId").val()}, 
+			dataType: 'json',
+			url : functionUrl,
+			success:function(response)
+			{			
+				var auditArr=response.getlist;
+				$('#audit_name').append("<option value=''>Select Audit</option>");
+				$.each(auditArr,function(i,item){
+				$('#audit_name').append("<option value='"+auditArr[i].auditid+"'>"+auditArr[i].audit_name+"</option>");
+				});
+				
+            },
+            error: function()
+            {
+                alert('in error')
+            }
+			});
+	
+  });
+
+			
+function selectauditdetails(audit){
+		$("#audit_name-button span").first().hide();
+		$.ajax({
+			data: { 'action': 'getauditdetails','userId': $("#userId").val(),'auditid':audit}, 
+			dataType: 'json',
+			url : functionUrl,
+			success:function(response)
+			{			
+				var auditArr=response.getlist;	
+				substorename=auditArr[0].substorename;
+				audit_from=auditArr[0].audit_from;
+				audit_to=auditArr[0].audit_to;
+				audit_date=audit_from+" to "+audit_to;
+				departmentid=auditArr[0].departmentid;
+
+				$("#departmentname").html(substorename);
+				//$("#audit_date").html(audit_date);
+				$("#audit_from").html(audit_from);
+				$("#audit_to").html(audit_to);
+				$("#departmentid").val(departmentid);
+				$("#audit_name-button span").first().hide();
+            }
+			});
+}
+
+  </script>
+
+<style>
+.tab
+{
+border-style: dotted solid double dashed;
+border-width:5px;	
+}
+.curvedEdges 
+{ 
+background-color:#DCDCDC;
+}
+table.curvedEdges td, table.curvedEdges th { border-bottom:1px dotted black;padding:5px; }
+</style>
+</head>
+<body>
+
+<div data-role="page" id="mainpage" >
+	<div data-role="header" data-position="fixed">
+	
+	<h1>Orion Asset Update <br><span id='username'></span></h1>
+	
+	
+	<a href="#" name="home-menu" id="home-menu" align="center" class="ui-btn ui-btn-inline ui-corner-all ui-icon-home ui-btn-icon-left ui-btn-header" ></a>
+	<!--<a href="#" name="logout" id="logout" class="ui-btn ui-icon-delete ui-btn-icon-left ui-btn-inline ui-corner-all ui-btn-header"></a>-->
+	<a href="#" name="reload" id="reload" class="ui-btn ui-icon-refresh ui-btn-icon-left ui-btn-inline ui-corner-all ui-btn-header"></a>
+	
+	<!--<a id="addComplaint" class="ui-btn ui-corner-all ui-icon-plus ui-btn-icon-notext"></a>-->
+
+	</div>
+
+   
+
+	<div id="wait" style="display:none;width:69px;height:89px;border:1px solid black;position:absolute;top:50%;left:50%;padding:2px;"><img src='images/busyindicator.gif' width="64" height="64" /><br>Loading..</div>
+
+	<input type='hidden' name='userId' id='userId' value=''>
+	<input type='hidden' name='substore' id='substore' value=''>
+	<input type='hidden' name='departmentid' id='departmentid' value=''>
+	
+ 
+  
+
+<div id='emsg'><p align="center"><font size="5" color="red">Can't connect to the Internet</font></p><p align="center"><input type="button" name="redirect" id="redirect" value="Try Again" onclick="redirectpage();" size="2"></p></div>
+	
+	<div class="ui-content" id="newcomplaint">
+
+	<table class="ui-responsive profile"  width='100%' cellpadding='10'>
+	<tr><td colspan='2'><select name='audit_name' id='audit_name' onchange='selectauditdetails(this.value)'></select></td></tr>
+	<tr  style='border-left:1px solid #ccc;background-color:#cccccc;'><td style='padding:10px !important;'><b>Department : </b></td><td id='departmentname' style='padding:10px !important;'></td></tr>
+	<tr  style='border-left:1px solid #ccc;padding:10px !important;'><td style='padding:10px !important;'><b>Audit from	: </b> </td><td id='audit_from' style='padding:10px !important;'></td></tr>
+	<tr  style='border-left:1px solid #ccc;background-color:#cccccc;'><td style='padding:10px !important;'><b>Audit To	: </b></td><td id='audit_to' style='padding:10px !important;'></td></tr>
+	<tr><td align='center' colspan='2'>
+	<input type='hidden' id='Scanned-QR-Latitude' readonly name='Scanned-QR-Latitude'>
+	<input type='hidden' id='Scanned-QR-Longitude' readonly name='Scanned-QR-Longitude'>
+	 <button style='width:100px;height:70px;' onclick='scan()'>Scan</button>
+	
+	</td></tr>
+	</table>
+	</div>
+	<div data-role="footer" data-position="fixed">
+	<p align='center'><font size="2"><span  style="cursor:pointer">&copy; 2019 3ESS Enterprises</span></p>
+	</div>
+</div>
+
+</body>
+</html>
+
+<style>
+
+
+.cont {
+  width: 93%;
+  max-width: 350px;
+  text-align: center;
+  margin: 4% auto;
+  padding: 30px 0;
+  color: #EEE;
+  overflow: hidden;
+}
+
+
+input.star { display: none; }
+
+label.star {
+  float: right;
+  padding: 10px;
+  font-size: 36px;
+  color: #444;
+  transition: all .2s;
+}
+
+input.star:checked ~ label.star:before {
+  content: '\f005';
+  color: #FD4;
+  transition: all .25s;
+}
+
+input.star-5:checked ~ label.star:before {
+  color: #FE7;
+  text-shadow: 0 0 20px #952;
+}
+
+input.star-1:checked ~ label.star:before { color: #F62; }
+
+label.star:hover { transform: rotate(-15deg) scale(1.3); }
+
+label.star:before {
+  content: '\f006';
+  font-family: FontAwesome;
+}
+.text-mag {
+	display: none;
+}
+.text-mag2 {
+	display: none;
+}
+.text-mag3 {
+	display: none;
+}
+.text-mag4 {
+	display: none;
+}
+label.star.star-4.ui-btn.ui-corner-all.ui-btn-inherit.ui-btn-icon-left.ui-radio-on {
+    width: 50px;
+    background: #005b98;
+    height: 68px;
+	margin-right: 50px;
+}
+label.star.star-3.ui-btn.ui-corner-all.ui-btn-inherit.ui-btn-icon-left.ui-radio-on {
+	width: 50px;
+    background: #005b98;
+    height: 68px;
+	margin-right: 50px;
+	}
+label.star.star-2.ui-btn.ui-corner-all.ui-btn-inherit.ui-btn-icon-left.ui-radio-on {
+	width: 50px;
+    background: #005b98;
+    height: 68px;
+	margin-right: 50px;
+	}
+label.star.star-1.ui-btn.ui-corner-all.ui-btn-inherit.ui-btn-icon-left.ui-radio-on {
+    background: #005b98;
+	margin-right: 50px;
+	}
+</style>
+
+<script src="https://code.jquery.com/jquery-2.1.4.min.js"></script>
+        <script src="https://code.jquery.com/mobile/1.4.5/jquery.mobile-1.4.5.min.js"></script>
+        <script type="text/javascript" src="cordova.js"></script>
+        <script>
+            function scan()
+            {
+				if($("#audit_name").val()==''){
+					alert('Please select audit');
+					$("#audit_name").focus();
+					return false;
+				}else{
+				currentlatitude=$("#Scanned-QR-Latitude").val();
+				currentlatitude=$("#Scanned-QR-Longitude").val();
+
+						cordova.plugins.barcodeScanner.scan(
+							function (result) {
+								if(!result.cancelled)
+								{
+									qrcode=result.text;
+									//alert(qrcode);
+									var assetname = qrcode.split("(");
+					var splitlanlanlon = qrcode.split("-");
+					var qrcodelatitude = splitlanlanlon[0].split("(");
+					var qrcodelongitude = splitlanlanlon[1].split(")");
+
+					
+
+					functionUrl="https://customer-3ess.in/orion/efacility/mappdemo/modules/functions.php";
+					$.ajax({
+					data: { 'action': 'auditscan','equip_id': assetname[0],"userId":$('#userId').val(),"departmentid":$("#departmentid").val(),"audit_name":$("#audit_name").val()}, 
+					dataType: 'json',
+					url : functionUrl,
+					success:function(response)
+					{
+							var getdata=response.getdata;
+
+							getpermission=getdata.permission;
+
+							if(getpermission==1){
+
+
+							var alertmessage1 = getdata.alertmessage1;
+							var alertmessage2 = getdata.alertmessage2;
+							var alertmessage3 = getdata.alertmessage3;
+							var alertmessage4 = getdata.alertmessage4;
+
+							
+							movingasset=getdata.movingasset;
+							offlineasset=getdata.offlineasset;
+							equip_id=getdata.equip_id;
+
+							
+							if(equip_id){
+								alert(alertmessage1);
+								$( ":mobile-pagecontainer" ).pagecontainer( "load", window.location.href="updateaudit.html?userId="+$('#userId').val()+"&substore="+$('#substore').val()+"&assetid="+assetname[0]+"&audit_name="+$("#audit_name").val()+"&departmentid="+$("#departmentid").val(), { showLoadMsg: false } );
+							}else{
+								alert(alertmessage4);
+								var url="assetaudit.html?userId="+$('#userId').val()+"&substore="+$('#substore').val();
+								$(location).attr('href',url);
+							}
+							
+							}else{
+								alert("No Permission.");
+							}
+					}
+					});
+					
+
+									
+								}
+							},
+							function (error) {
+								alert("Scanning failed: " + error);
+							}
+					   );
+				}
+            }
+
+            $(document).on("pagebeforeshow", "#display", function() {
+                $("table#allTable tbody").empty();
+
+                var data = localStorage.getItem("LocalData");
+                console.log(data);
+                data = JSON.parse(data);
+
+                var html = "";
+
+                for(var count = 0; count < data.length; count++)
+                {
+                    html = html + "<tr><td>" + data[count][0] + "</td><td><a href='javascript:openURL(\"" + data[count][1] + "\")'>" + data[count][1] + "</a></td></tr>";
+                }
+
+                $("table#allTable tbody").append(html).closest("table#allTable").table("refresh").trigger("create");
+
+            });
+
+            function openURL(url)
+            {
+                window.open(url, '_blank', 'location=yes');
+            }
+
+            //initialize
+            if(localStorage.getItem("LocalData") == null)
+            {
+                var data = [];
+                data = JSON.stringify(data);
+                localStorage.setItem("LocalData", data);
+            }
+
+		 $(document).ready(function(){
+			 $("#audit_name-button").removeClass('ui-btn ui-icon-carat-d ui-btn-icon-right ui-corner-all ui-shadow');
+			 $("#audit_name-button span").first().hide();
+		 });
+        </script>
+
+
